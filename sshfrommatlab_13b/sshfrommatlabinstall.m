@@ -1,21 +1,20 @@
-function sshfrommatlabinstall(args)
-%SSHFROMMATLABINSTALL(DOWNLOAD) provides installation instructions for SSHFROMMATLAB
+function status = sshfrommatlabinstall(args)
+%SSHFROMMATLABINSTALL provides installation instructions for SSHFROMMATLAB
 %
-% DOWNLOAD, provide this optional argument to download the appropriate 
-%           garymed-ssh2 java library files 
+% args, provide this optional argument to download the appropriate 
+%           ganymed-ssh2 java library files 
 %
 % This file will now add the java library to matlab's dynamic java path.
 %
 % Installation Instructions
 % -------------------------
 %
-% 1. Acquire the jar file from 
-%                     http://www.cleondris.ch/opensource/ssh2/
+% 1. The ganymed-ssh2 library is now included with this package
 % 2. Add the jar file to the Matlab dynamic or static Java path
 %                       i.e. to add as a dynamic library 
 %                            issue the command
 %
-%                            javaaddpath('ganymed-ssh2-build250.jar')
+%                            javaaddpath('ganymed-ssh2-build250/ganymed-ssh2-build250.jar')
 %
 %                            assuming the SSH-2 Java library is in your
 %                            working directory and named
@@ -24,7 +23,7 @@ function sshfrommatlabinstall(args)
 % Alternatively, provide an input to this function to download the runtime
 % automatically and then run sshfrommatlabinstall to do this.
 % i.e., run sshfrommatlabinstall(1) once and then use sshfrommatlabinstall
-%       every time you need to use the garymed-ssh2 libraries
+%       every time you need to use the ganymed-ssh2 libraries
 %
 % See also SSHFROMMATLAB, SSHFROMMATLABCLOSE, SSHFROMMATLABISSUE
 %
@@ -42,10 +41,12 @@ if (nargin > 0)
     else 
        % CLEONDRIS IS NO LONGER HOSTING GANYMED LIBRARY, INCLUDED WITH
        % CURRENT VERSION
-       fprintf('Downloading Ganymed-ssh2 Build 250\n');
-       urlwrite('http://www.cleondris.ch/ssh2/ganymed-ssh2-build250.zip','ganymed-ssh2-build250.zip');
-       fprintf('Unzipping Ganymed-ssh2 Build 250\n');
-       unzip('ganymed-ssh2-build250.zip');
+       fprintf('Note: Ganymed-ssh2 library is now included with the package\n');
+       % Commenting out the download since the URL is no longer valid
+       % fprintf('Downloading Ganymed-ssh2 Build 250\n');
+       % urlwrite('http://www.cleondris.ch/ssh2/ganymed-ssh2-build250.zip','ganymed-ssh2-build250.zip');
+       % fprintf('Unzipping Ganymed-ssh2 Build 250\n');
+       % unzip('ganymed-ssh2-build250.zip');
     end
 end
 
@@ -53,7 +54,9 @@ if (exist('ganymed-ssh2-build250/ganymed-ssh2-build250.jar'))
     fprintf('Adding Ganymed-ssh2 to the java path by running\njavaaddpath(''ganymed-ssh2-build250/ganymed-ssh2-build250.jar'')\n');
     javaaddpath('ganymed-ssh2-build250/ganymed-ssh2-build250.jar');
     fprintf('\nJust added Ganymed-ssh2 to Matlab''s dynamic java Classpath.\n');
+    status = true;
 else
+    fprintf('Error: Ganymed-ssh2 jar file not found. Please ensure the library is available.\n');
     help sshfrommatlabinstall;
+    status = false;
 end
-
