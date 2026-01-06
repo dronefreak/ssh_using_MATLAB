@@ -3,7 +3,6 @@
 ----
 ## About ssh_MATLAB
 
-
 > The package provided here attempts to create a link between the localhost and a remote machine like Raspberry Pi or Intel Edison etc. 
 
 > Once the setup is done, you can give the following command in the MATLAB terminal:-
@@ -20,11 +19,11 @@
 > Open **sshfrommatlabinstall.m** and run it. It should run without any errors and give a clean install of the Java Secure Shell library.
 
 >Now set *user_name*, *host_name* and *password* as per your requirements. In my case it was:-
->
+
 >user_name = 'pi'
->
->host_name = '192.1681.120'
->
+
+>host_name = '192.168.1.120'
+
 >password = 'q'
 
 #### Now run the following command as metioned earlier:-
@@ -61,6 +60,19 @@
 > remote___file___name is the COMPLETE address to the file in your remote host which you want to be copied to the local host.
 
 >Example ('/home/pi/python.txt') for R-Pi
+
+## Security Best Practices
+- Consider using key-based authentication instead of password authentication for better security
+- The package now includes `sshfrommatlab_key_auth.m` for key-based authentication
+- Avoid hardcoding credentials in your scripts
+- Store sensitive information in environment variables or secure configuration files
+
+## Updated Features
+- Improved error handling with detailed error messages
+- Better file transfer logic in SFTP operations
+- Added support for key-based authentication
+- Enhanced security practices
+- More robust connection management and cleanup
 
 ----
 ## Thanks

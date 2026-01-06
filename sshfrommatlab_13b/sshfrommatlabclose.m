@@ -1,9 +1,10 @@
-function channel  =  sshfrommatlabclose(channel)
+function result = sshfrommatlabclose(channel)
 %SSHFROMMATLABCLOSE disconnects Matlab from a remote machine
 %
-%  CHANNEL  =  SSHFROMMATLABCLOSE(CHANNEL)
+% RESULT = SSHFROMMATLABCLOSE(CHANNEL)
 %
-%   where CHANNEL is the Java ChannelShell object to disconnect
+%   where CHANNEL is the Java Connection object to disconnect
+%   Returns true if successful, false otherwise
 %
 % See also SSHFROMMATLAB, SSHFROMMATLABINSTALL, SSHFROMMATLABISSUE
 %
@@ -13,15 +14,20 @@ function channel  =  sshfrommatlabclose(channel)
 %    David Scott Freedman (dfreedma@bu.edu)
 %    Version 1.3
 %
-  if(nargin  ~=  1)
+  if nargin ~= 1
     error('Error: SSHFROMMATLABCLOSE requires one input argument...');
   end
-%
+
 %  Disconnect the Java object using the java method if it is of the correct
 %  class, if not quit with an error
-%
-  if(isa(channel,'ch.ethz.ssh2.Connection'))
-    channel.close();
+  if isa(channel, 'ch.ethz.ssh2.Connection')
+    try
+      channel.close();
+      result = true;
+      fprintf('Successfully closed SSH connection\n');
+    catch ME
+      error(['Error: SSHFROMMATLABCLOSE failed to close connection. Details: %s'], ME.message);
+    end
   else
     error(['Error: SSHFROMMATLABCLOSE input argument CHANNEL is'...
       ' not a Java Connection object...']);
